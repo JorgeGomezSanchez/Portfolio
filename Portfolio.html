@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      background-color: #f9f9f9;
+      color: #333;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    
+    body.dark-mode {
+      background-color: #1e1e1e;
+      color: #f5f5f5;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: background-color 0.3s;
+    }
+    
+    body.dark-mode header {
+      background-color: #2a2a2a;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #0077cc;
+    }
+
+    body.dark-mode nav a {
+      color: #f5f5f5;
+    }
+    body.dark-mode nav a:hover {
+      color: #66aaff;
+    }
+
+    body.dark-mode nav div {
+      color: #f5f5f5;
+    }
+    
+    .theme-toggle {
+      margin-left: 1rem;
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #0077cc;
+      color: white;
+      transition: background-color 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background-color: #005fa3;
+    }
+
+    section {
+      padding: 5rem 1rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .hero {
+      padding-top: 7rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background-color: #0077cc;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+    
+    .btn:hover {
+      background-color: #005fa3;
+    }
+
+    .project {
+      margin-bottom: 3rem;
+    }
+
+    .project img, .project video, .project iframe {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    
+    .project-content {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .project-columns {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .project-column {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .project-column ul {
+      padding-left: 1.25rem;
+      margin: 0;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 57%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px; /* Mantener esquinas redondeadas */
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 8px; /* Redondear también el iframe */
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .tech {
+      background-color: #e1ecf4;
+      padding: 0.75rem;
+      text-align: center;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+    
+    body.dark-mode .tech {
+      background-color: #3a3a3a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: #f1f1f1;
+      font-size: 0.9rem;
+      transition: background-color 0.3s;
+    }
+    
+    body.dark-mode footer {
+      background-color: #2a2a2a;
+    }
+
+    @media (max-width: 800px) {
+      .project-columns {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .project-content,
+      .project-columns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div><strong>Mi Portfolio</strong></div>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#tecnologias">Tecnologías</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero">
+    <h1>¡Hola! Soy Jorge.</h1>
+    <p>Desarrollador de videojuegos junior con experiencia creando videojuegos y simulaciones físicas en Unity, simulaciones robóticas en Genesis Engine, y desarrollo multiplataforma con Java y Python.</p>
+    <a href="#contacto" class="btn">Contáctame</a>
+  </section>
+<hr/>
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+
+    <div class="project">
+      <h3>🎮 Rising Meteor - TFG Grado Superior</h3>
+      <p>Juego 3D desarrollado en Unity como Trabajo Final del DAM. Desarrollé un algoritmo de generación de planetas procedurales, para generar un planeta terrestre, con cuidades generadas proceduralmente por toda la superficie.</p>
+      <div style="text-align: center;">
+        <img src="RisingMeteor-CityRender.gif" alt="Captura/Gif de Rising Meteor">
+      </div>
+      <p> La generación de ciudades está limitada por la cantidad de población mundial deseada, por lo que desarrollé un sistema para ocultar las ciudades demasiado alejadas a la vista.</p>
+      <p> La demostración del juego incluye la capacidad de lanzar meteoritos a cualquier lugar de la superficie, calculando las ciudades impactadas.</p>
+    </div>
+
+    <div class="project">
+      <h3>🎮 Zeus Space Program - CE Desarrollo de Videojuegos</h3>
+      <p>El segundo juego que desarrollo en Unity, mucho más complejo y mejor trabajado, en 2D pero con un enfoque de físicas realistas en un sistema solar a escala 1:20. </p>
+      <div class="project-columns">
+        <div class="project-column">
+          <h4>Características</h4>
+          <ul>
+            <li>Sistema de coordenadas de doble precisión.</li>
+            <li>Mecánicas orbitales basadas en la realidad.</li>
+			<li>Predicción de trayectorias orbitales y suborbitales.</li>
+            <li>Creación de cohetes espaciales por piezas.</li>
+            <li>Optimización de algoritmos para una experiencia fluida.</li>
+			<li>Control de cohetes en tiempo real y aceleración temporal.</li>
+          </ul>
+        </div>
+        <div class="project-column">
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/oLeUGvVx4L8" title="YouTube video player" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+      <br/>
+      <p>Debido a las limitaciones de Unity para proyectos de este estilo, para este juego tuve que crear un sistema de coordenadas capaz de aguantar las distancias cósmicas en escena, además de los cálculos orbitales, pues al perder precisión se vuelven inestables.</p>
+    </div>
+
+    <div class="project">
+      <h3>🤖 Cliente-Servidor Unity + Python</h3>
+      <p>Durante mis prácticas, desarrollé una interfaz que conecta Unity con Genesis Engine, un simulador físico basado en Python, mediante sockets TCP.</p>
+	  <p>El simulador en python se encarga de ejecutar las físicas del brazo robótico, mientras que el cliente de Unity importa el modelo del brazo robótico, las posiciones y rotaciones de la simulación, y los transforma para visualizarse a tiempo real en el cliente.</p>
+	  <div class="project-column">
+	    <div class="video-container">
+		  <iframe src="https://youtube.com/embed/wbVXUKmGQ2Y" title="YouTube video player" allowfullscreen></iframe>
+	    </div>
+	  </div>
+    </div>
+  </section>
+<hr/>
+  <section id="tecnologias">
+    <h2>Tecnologías que manejo</h2>
+    <div class="tech-grid">
+      <div class="tech">Unity (C#)</div>
+	  <div class="tech">Java</div>
+      <div class="tech">Python</div>
+	  <div class="tech">Genesis Engine</div>
+      <div class="tech">HTML / CSS</div>
+      <div class="tech">SQL / SQLite</div>
+	  <div class="tech">PHP/Laravel</div>
+      <div class="tech">Cliente-Servidor</div>
+      <div class="tech">Git / GitHub</div>
+	  <div class="tech">Android Studio</div>
+    </div>
+  </section>
+<hr/>
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>Puedes escribirme a: <strong>jorgegomez.profesional@gmail.com</strong></p>
+    <!--<p>GitHub: <a href="https://github.com/tuusuario" target="_blank">github.com/tuusuario</a></p>-->
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/jorge-gómez-sánchez" target="_blank">linkedin.com/in/jorge-gómez-sánchez</a></p>
+    <p><a href="CV-Jorge-Gómez.pdf" class="btn" download>Descargar CV</a></p>
+  </section>
+
+  <footer>
+    © Jorge Gómez Sánchez 2025 - Portfolio personal
+  </footer>
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>
